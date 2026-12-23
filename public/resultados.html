@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>QuizMaster | Resultados</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="api.js" defer></script>
+    <script src="resultados.js" defer></script>
+</head>
+
+<body>
+
+    
+    <header>
+        <div class="marca-quizmaster">
+            <svg class="logo-quizmaster"
+                 viewBox="0 0 100 100"
+                 aria-hidden="true"
+                 focusable="false"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <circle cx="45" cy="45" r="34"
+                        fill="none"
+                        stroke="#22D3EE"
+                        stroke-width="12"/>
+
+                <path d="M28 45 L41 58 L72 25"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M66 68 L87 89"
+                      fill="none"
+                      stroke="#22D3EE"
+                      stroke-width="12"
+                      stroke-linecap="round"/>
+            </svg>
+
+            <div class="marca-texto">
+                <h1>Quiz<span>Master</span></h1>
+                <p>Tu espacio para practicar programación</p>
+            </div>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="quiz.html">Cuestionario</a>
+            <a href="resultados.html" aria-current="page">Resultados</a>
+        </nav>
+    </header>
+
+
+    <main class="resultados-main">
+        <section class="resultados-main" aria-labelledby="titulo-resultados">
+            <h2 id="titulo-resultados">Tus resultados</h2>
+
+            <p id="nombre-estudiante">Estudiante</p>
+
+            <p id="puntuacion">Sin resultados todavía</p>
+
+            <p id="porcentaje">0%</p>
+
+            <h3>Revisión de respuestas</h3>
+            <div id="revision"></div>
+
+            <h3>Tus intentos anteriores</h3>
+            <ul id="historial" class="historial"></ul>
+
+            <a href="index.html">Volver al inicio</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>QuizMaster © 2026 | Proyecto académico</p>
+    </footer>
+
+</body>
+</html>

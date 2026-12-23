@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>QuizMaster | Iniciar sesión</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="api.js" defer></script>
+    <script src="acceso.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="marca-quizmaster">
+            <svg class="logo-quizmaster"
+                 viewBox="0 0 100 100"
+                 aria-hidden="true"
+                 focusable="false"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <circle cx="45" cy="45" r="34"
+                        fill="none"
+                        stroke="#22D3EE"
+                        stroke-width="12"/>
+
+                <path d="M28 45 L41 58 L72 25"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M66 68 L87 89"
+                      fill="none"
+                      stroke="#22D3EE"
+                      stroke-width="12"
+                      stroke-linecap="round"/>
+            </svg>
+
+            <div class="marca-texto">
+                <h1>Quiz<span>Master</span></h1>
+                <p>Tu espacio para practicar programación</p>
+            </div>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="quiz.html">Cuestionario</a>
+            <a href="resultados.html">Resultados</a>
+        </nav>
+    </header>
+
+
+    <main>
+        <noscript><p class="aviso-js">Este sitio necesita JavaScript activado para funcionar.</p></noscript>
+
+        <section class="inicio-seccion" aria-labelledby="titulo-login">
+            <div class="inicio-layout">
+
+                <div class="inicio-presentacion">
+                    <h2 id="titulo-login">¡Bienvenido a <span>QuizMaster!</span></h2>
+                    <p class="inicio-descripcion">Aprende, practica y demuestra cuánto sabes sobre desarrollo web.</p>
+
+                    <div class="mascota-quizmaster">
+
+                        <svg viewBox="0 0 180 190"
+                             role="img"
+                             aria-label="Robot de QuizMaster"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <path d="M90 25 V12"
+                                  stroke="#22D3EE"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+                            <circle cx="90" cy="9" r="7" fill="#22D3EE"/>
+
+                            <rect x="30" y="30" width="120" height="90"
+                                  rx="28" fill="#DCEEFF"
+                                  stroke="#22D3EE" stroke-width="5"/>
+
+                            <rect x="41" y="42" width="98" height="66"
+                                  rx="20" fill="#081426"/>
+
+                            <circle cx="69" cy="72" r="7" fill="#22D3EE"/>
+                            <circle cx="111" cy="72" r="7" fill="#22D3EE"/>
+
+                            <path d="M72 88 Q90 103 108 88"
+                                  fill="none" stroke="#22D3EE"
+                                  stroke-width="4" stroke-linecap="round"/>
+
+                            <rect x="20" y="58" width="12" height="35"
+                                  rx="6" fill="#22D3EE"/>
+                            <rect x="148" y="58" width="12" height="35"
+                                  rx="6" fill="#22D3EE"/>
+
+                            <rect x="49" y="124" width="82" height="55"
+                                  rx="20" fill="#DCEEFF"
+                                  stroke="#22D3EE" stroke-width="4"/>
+
+                            <circle cx="90" cy="151" r="15"
+                                    fill="#081426"
+                                    stroke="#22D3EE"
+                                    stroke-width="3"/>
+
+                            <path d="M81 151 L88 158 L101 143"
+                                  fill="none" stroke="#FFFFFF"
+                                  stroke-width="4"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                            <path d="M49 139 L31 151"
+                                  stroke="#DCEEFF"
+                                  stroke-width="10"
+                                  stroke-linecap="round"/>
+
+                            <path d="M131 139 L149 151"
+                                  stroke="#DCEEFF"
+                                  stroke-width="10"
+                                  stroke-linecap="round"/>
+                        </svg>
+
+                        <span>¡Vamos a practicar!</span>
+                    </div>
+                </div>
+
+                <div class="inicio-formulario">
+                    <h3>Iniciar sesión</h3>
+                    <form id="formulario-login">
+                        <div>
+                            <label for="login-correo">Correo:</label>
+                            <input type="email" id="login-correo" name="correo" autocomplete="email" required>
+                        </div>
+                        <div>
+                            <label for="login-password">Contraseña:</label>
+                            <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+                        </div>
+                        <p class="mensaje-error" id="error-login" role="alert"></p>
+                        <button type="submit">Entrar</button>
+                    </form>
+                    <p class="cambio-acceso">¿No tienes una cuenta? <a href="registro.html">Crea una cuenta</a></p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>QuizMaster © 2026 | Proyecto académico</p>
+    </footer>
+
+</body>
+</html>

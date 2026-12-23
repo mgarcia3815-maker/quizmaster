@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>QuizMaster | Administrar preguntas</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="api.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="marca-quizmaster">
+            <svg class="logo-quizmaster"
+                 viewBox="0 0 100 100"
+                 aria-hidden="true"
+                 focusable="false"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <circle cx="45" cy="45" r="34"
+                        fill="none"
+                        stroke="#22D3EE"
+                        stroke-width="12"/>
+
+                <path d="M28 45 L41 58 L72 25"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M66 68 L87 89"
+                      fill="none"
+                      stroke="#22D3EE"
+                      stroke-width="12"
+                      stroke-linecap="round"/>
+            </svg>
+
+            <div class="marca-texto">
+                <h1>Quiz<span>Master</span></h1>
+                <p>Tu espacio para practicar programación</p>
+            </div>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="quiz.html">Cuestionario</a>
+            <a href="resultados.html">Resultados</a>
+        </nav>
+    </header>
+
+
+    <main>
+        <noscript><p class="aviso-js">Este sitio necesita JavaScript activado para funcionar.</p></noscript>
+
+        <section aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario" tabindex="-1">Nueva pregunta</h2>
+            <form id="formulario-pregunta">
+                <div>
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Elige una categoría</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="dificultad">Dificultad:</label>
+                    <select id="dificultad" name="dificultad" required>
+                        <option value="">Elige una dificultad</option>
+                        <option value="facil">Fácil</option>
+                        <option value="medio">Medio</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="enunciado">Pregunta:</label>
+                    <input type="text" id="enunciado" name="enunciado" required>
+                </div>
+                <div>
+                    <label for="correcta">Respuesta correcta:</label>
+                    <input type="text" id="correcta" name="correcta" required>
+                </div>
+                <div>
+                    <label for="incorrecta_1">Opción incorrecta 1:</label>
+                    <input type="text" id="incorrecta_1" name="incorrecta_1" required>
+                </div>
+                <div>
+                    <label for="incorrecta_2">Opción incorrecta 2:</label>
+                    <input type="text" id="incorrecta_2" name="incorrecta_2" required>
+                </div>
+                <div>
+                    <label for="explicacion">Explicación:</label>
+                    <input type="text" id="explicacion" name="explicacion" required>
+                </div>
+                <p class="mensaje-error" id="error-pregunta" role="alert"></p>
+                <div class="acciones">
+                    <button type="submit" id="boton-guardar">Guardar pregunta</button>
+                    <button type="button" id="boton-cancelar" class="boton-secundario" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-lista" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Preguntas registradas</h2>
+            <p id="estado-lista" role="status"></p>
+            <ul id="lista-preguntas" class="lista-preguntas"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>QuizMaster © 2026 | Proyecto académico</p>
+    </footer>
+
+</body>
+</html>
