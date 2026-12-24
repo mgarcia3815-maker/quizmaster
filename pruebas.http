@@ -1,0 +1,61 @@
+### Pruebas manuales de la API con la extensión REST Client de VS Code.
+### Las contraseñas se leen del archivo .env, que no se sube al repositorio.
+### Primero ejecutar los dos inicios de sesión; luego, las pruebas de acceso en orden.
+@base = http://localhost:3000/api
+
+### Inicio de sesión como admin (200)
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "correo": "{{$dotenv ADMIN_CORREO}}", "password": "{{$dotenv ADMIN_PASSWORD}}" }
+
+### Inicio de sesión como estudiante (200)
+# @name loginEstudiante
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "correo": "{{$dotenv DEMO_CORREO}}", "password": "{{$dotenv DEMO_PASSWORD}}" }
+
+### ACCESO 1: crear sin token (401)
+POST {{base}}/preguntas
+Content-Type: application/json
+
+{ "categoria": "css", "dificultad": "facil", "enunciado": "¿Qué propiedad cambia el color de fondo?", "correcta": "background-color", "incorrecta_1": "color", "incorrecta_2": "border", "explicacion": "background-color define el color de fondo." }
+
+### ACCESO 2: crear con rol estudiante (403)
+POST {{base}}/preguntas
+Content-Type: application/json
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+
+{ "categoria": "css", "dificultad": "facil", "enunciado": "¿Qué propiedad cambia el color de fondo?", "correcta": "background-color", "incorrecta_1": "color", "incorrecta_2": "border", "explicacion": "background-color define el color de fondo." }
+
+### ACCESO 3: crear con rol admin (201; si se repite, 409)
+# @name creada
+POST {{base}}/preguntas
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+{ "categoria": "css", "dificultad": "facil", "enunciado": "¿Qué propiedad cambia el color de fondo?", "correcta": "background-color", "incorrecta_1": "color", "incorrecta_2": "border", "explicacion": "background-color define el color de fondo." }
+
+### Datos inválidos (400)
+POST {{base}}/preguntas
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+{ "categoria": "css", "dificultad": "facil" }
+
+### Listar como estudiante: no aparece la respuesta correcta (200)
+GET {{base}}/preguntas?categoria=css&dificultad=facil
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+
+### Editar una pregunta que no existe (404)
+PUT {{base}}/preguntas/99999
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+{ "categoria": "css", "dificultad": "medio", "enunciado": "¿Existe?", "correcta": "No", "incorrecta_1": "Sí", "incorrecta_2": "Tal vez", "explicacion": "No existe." }
+
+### Eliminar la pregunta creada en ACCESO 3 (200)
+DELETE {{base}}/preguntas/{{creada.response.body.id}}
+Authorization: Bearer {{loginAdmin.response.body.token}}
