@@ -2,7 +2,7 @@
 
 Cuestionario web para practicar HTML, CSS y JavaScript, con tres niveles de dificultad y retroalimentación inmediata. En el medio ciclo era un sitio estático; ahora es una aplicación cliente-servidor con API REST (Node.js y Express), base de datos SQLite y cuentas con roles.
 
-Aplicación publicada: PENDIENTE (URL de Render)
+Aplicación publicada: https://quizmaster-zjhi.onrender.com
 
 ## Roles
 
@@ -60,6 +60,9 @@ Limitación del plan gratuito: el disco no es permanente. Cuando el servicio se 
 
 ## Integrantes
 
-García Cedeño María Fernanda; Godoy Palacios Pablo Alexander; Alcívar Bazurto Daniel Alejandro; Moreira Vélez Rider Alexander; García Delgado Jorge Francisco.
-
-Uso de herramientas de IA: se usó Claude (Anthropic) como asistente; el detalle está en el informe.
+- García Cedeño María Fernanda
+- Godoy Palacios Pablo Alexander
+- Daniel Alejandro Alcívar Bazurto
+- Rider Alexander Moreira Vélez
+- Jorge Francisco García Delgado
+- Uso de herramientas de IA: se usó Claude (Anthropic) como asistente; el detalle está en el informe.
